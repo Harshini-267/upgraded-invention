@@ -1,0 +1,321 @@
+/* Entire page */
+body{
+    margin:0;
+    padding:0;
+
+    font-family:Arial, sans-serif;
+
+    background:#f8f9fc;
+
+    overflow:hidden;
+}
+
+/* Full page layout */
+.container{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+/* ======================
+   LEFT AUDIO WAVE
+====================== */
+
+.left-wave{
+
+    width:450px;
+    height:200px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-left:10px;
+}
+
+.bar{
+
+    width:14px;
+
+    background:#6b7cff;
+
+    border-radius:20px;
+
+    animation:wave 2s infinite ease-in-out;
+}
+/* Different heights */
+.bar:nth-child(1){
+    height:40px;
+    animation-delay:0s;
+}
+
+.bar:nth-child(2){
+    height:80px;
+    animation-delay:-0.1s;
+}
+
+.bar:nth-child(3){
+    height:120px;
+    animation-delay:-0.2s;
+}
+
+.bar:nth-child(4){
+    height:80px;
+    animation-delay:-0.3s;
+}
+
+.bar:nth-child(5){
+    height:100px;
+    animation-delay:-0.4s;
+}
+
+.bar:nth-child(6){
+    height:60px;
+    animation-delay:-0.5s;
+}
+
+.bar:nth-child(7){
+    height:100px;
+    animation-delay:-0.6s;
+}
+
+.bar:nth-child(8){
+    height:140px;
+    animation-delay:-0.7s;
+}
+
+.bar:nth-child(9){
+    height:90px;
+    animation-delay:-0.8s;
+}
+
+.bar:nth-child(10){
+    height:120px;
+    animation-delay:-0.9s;
+}
+
+.bar:nth-child(11){
+    height:70px;
+    animation-delay:-1s;
+}
+
+.bar:nth-child(12){
+    height:110px;
+    animation-delay:-1.1s;
+}
+
+.bar:nth-child(13){
+    height:130px;
+    animation-delay:-1.2s;
+}
+
+.bar:nth-child(14){
+    height:80px;
+    animation-delay:-1.3s;
+}
+
+.bar:nth-child(15){
+    height:150px;
+    animation-delay:-1.4s;
+}
+
+.bar:nth-child(16){
+    height:100px;
+    animation-delay:-1.5s;
+}
+
+.bar:nth-child(17){
+    height:120px;
+    animation-delay:-1.6s;
+}
+
+.bar:nth-child(18){
+    height:90px;
+    animation-delay:-1.7s;
+}
+
+.bar:nth-child(19){
+    height:140px;
+    animation-delay:-1.8s;
+}
+
+.bar:nth-child(20){
+    height:75px;
+    animation-delay:-1.9s;
+}
+
+.bar:nth-child(21){
+    height:130px;
+    animation-delay:-2s;
+}
+
+.bar:nth-child(22){
+    height:95px;
+    animation-delay:-2.1s;
+}
+
+.bar:nth-child(23){
+    height:115px;
+    animation-delay:-2.2s;
+}
+
+.bar:nth-child(24){
+    height:60px;
+    animation-delay:-2.3s;
+}
+@keyframes wave{
+
+    0%{
+        transform:scaleY(1);
+    }
+
+    50%{
+        transform:scaleY(1.7);
+    }
+
+    100%{
+        transform:scaleY(1);
+    }
+
+}
+
+/* ======================
+   CENTER SECTION
+====================== */
+
+.content{
+
+    text-align:center;
+}
+
+h1{
+
+    font-size:60px;
+
+    color:#202040;
+}
+
+p{
+
+    font-size:20px;
+
+    color:#555;
+}
+
+/* Upload Box */
+
+.upload-box{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+input{
+
+    margin-bottom:20px;
+}
+
+button{
+
+    background:#6b7cff;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+/* ======================
+   RIGHT ECG
+====================== */
+.ecg-container {
+    width: 500px;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    margin-right: 20px;
+
+    /* center ECG vertically */
+    display: flex;
+    align-items: center;
+
+    /* medical grid background */
+   background-image: 
+    linear-gradient(#f8f9fc 95%, rgba(0,0,0,0.02) 100%),
+    repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 19px,
+        rgba(0,0,0,0.01) 20px
+    
+        );
+}
+
+/* TRACK */
+.ecg-track {
+    display: flex;
+    width: 2400px; /* 2 x 1200 */
+    height: 100%;
+
+    align-items: center;
+
+    /* ✅ smooth LEFT → RIGHT movement */
+    animation: ecgMove 6s linear infinite;
+}
+
+/* each svg */
+.ecg {
+    width: 1200px;
+    height: 120px;
+    display: block;
+}
+
+/* ECG line styling */
+.ecg-line {
+    fill: none;
+    stroke: #ff4d6d;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.6));
+}
+
+/* ✅ FIXED DIRECTION */
+@keyframes ecgMove {
+    from {
+        transform: translateX(-1200px);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
